@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kvitt – Vad kostar dina prenumerationer egentligen?</title>
+<meta name="description" content="Skriv in dina prenumerationer och få ett kvitt på vad de kostar per månad, dag och år. Gratis, utan konto och privat i din webbläsare.">
+<meta name="theme-color" content="#17352d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kvitt – Vad kostar dina prenumerationer egentligen?">
+<meta property="og:description" content="Få kvittot på dina prenumerationer. Gratis, utan konto och privat.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧾%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kvitt","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"sv","offers":{"@type":"Offer","price":"0","priceCurrency":"SEK"}}</script>
+<style>
+:root{--field:#17352d;--paper:#fbfaf5;--ink:#15201c;--pm:#56655e;--lt:#eaf3ee;--lm:#a9c4b8;--yel:#ffd84d;--red:#d7261e;--line:rgba(255,255,255,.18);--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--field);color:var(--lt);font:16px/1.55 "Helvetica Neue",Arial,sans-serif}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.receipt :focus-visible{outline-color:#0b57d0}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:10px;top:10px;background:var(--yel);color:var(--ink);padding:8px 12px;border-radius:8px;z-index:20}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+.logo{display:block;padding:20px 0 0;font-weight:900;font-size:22px;letter-spacing:-.02em}
+.hero{padding:28px 0 28px}
+.hero h1{font-size:clamp(36px,9vw,64px);line-height:1.02;letter-spacing:-.035em;font-weight:900;margin:0 0 14px}
+.hero p{margin:0;color:var(--lm);font-size:18px;max-width:34em}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;padding:12px 18px;border-radius:8px;background:var(--yel);color:var(--ink);text-decoration:none}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;border:1px solid currentColor;color:inherit}
+.receipt{position:relative;background:var(--paper);color:var(--ink);font-family:var(--mono);padding:22px 20px 24px;border-radius:4px 4px 0 0;margin-bottom:44px}
+.receipt::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px;background:conic-gradient(from -45deg at bottom,var(--paper) 90deg,transparent 0) 50%/20px 100%}
+.rhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px dashed var(--ink);padding-bottom:12px;font-size:14px}
+.rhead b{font-size:20px;letter-spacing:.04em}
+.lines{list-style:none;margin:0;padding:0}
+.line{position:relative;padding:12px 0;border-bottom:1px dashed #c3cac1}
+.lrow{display:flex;align-items:baseline;gap:6px}
+.lname{font-weight:700;overflow-wrap:anywhere}
+.dots{flex:1;min-width:12px;border-bottom:2px dotted #8f9b94;transform:translateY(-4px)}
+.lprice{font-weight:700;white-space:nowrap}
+.lsub{color:var(--pm);font-size:13px;margin-top:2px}
+.lact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.chk{font-size:13px;color:var(--pm);cursor:pointer;margin-right:4px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:4px;background:var(--yel);color:var(--ink);margin-left:6px}
+.cut .lname,.cut .lprice{text-decoration:line-through;color:var(--pm)}
+.stamp{position:absolute;right:6%;top:46%;transform:rotate(-9deg);border:3px solid var(--red);color:var(--red);font:900 22px/1 Arial,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:4px;opacity:.88;pointer-events:none}
+.sm{background:transparent;border:1px solid #9aa59e;color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
+.sm:hover{border-color:var(--ink)}
+.sm.del{color:var(--red)}
+.rempty{padding:24px 0 8px;text-align:center}
+.rempty p{margin:0 0 14px}
+.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#dde2dc;margin-top:16px}
+.bar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:var(--pm)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.totals{margin:16px 0 0;padding-top:8px;border-top:2px solid var(--ink)}
+.totals div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.totals dt,.totals dd{margin:0}
+.totals dd{font-weight:700;text-align:right}
+.totals .grand{font-size:clamp(20px,6vw,28px);font-weight:900;border-top:2px dashed var(--ink);border-bottom:2px dashed var(--ink);margin:8px 0;padding:8px 0}
+.totals .grand dd{font-weight:900}
+.totals .cutrow{color:var(--red)}
+.note{margin:10px 0 0;font-size:13px;color:var(--pm)}
+.ractions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.slip{border:1px solid var(--line);border-radius:12px;padding:22px;margin:0 0 28px}
+.slip h2{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px}
+.slip.pro{border-color:var(--yel)}
+.hint{color:var(--lm);font-size:14px;margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{font:inherit;font-size:14px;cursor:pointer;color:var(--lt);background:transparent;border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+.chip:hover{border-color:var(--yel)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.fld{display:grid;gap:4px;font-size:13px;color:var(--lm)}
+.full{grid-column:1/-1}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input,select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid transparent;border-radius:8px;padding:12px;min-width:0;width:100%}
+input[type=checkbox]{width:auto}
+.price{font-size:22px;font-weight:800;margin:4px 0}
+.slip ul{margin:8px 0 16px;padding-left:20px;color:var(--lm)}
+.code{display:flex;gap:8px;margin-top:14px}
+.code input{max-width:220px}
+.deals{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.deal{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:8px;align-content:start}
+.deal h3{margin:0}
+.deal p{margin:0;color:var(--lm)}
+.ad{font-size:12px;color:var(--lm)}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--lm);margin:8px 0 0}
+footer{padding:8px 0 90px;color:var(--lm);font-size:14px}
+footer a{color:var(--lm)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:90vw;background:var(--yel);color:var(--ink);padding:12px 18px;border-radius:10px;font-weight:700;z-index:30;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+@media (max-width:520px){.stamp{font-size:17px;right:4%}.slip{padding:18px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Hoppa till innehållet</a>
+<div class="wrap">
+
+  <span class="logo">🧾 Kvitt</span>
+
+  <header class="hero">
+    <h1>Vad kostar dina prenumerationer egentligen?</h1>
+    <p>Skriv in dem så får du kvittot. Du ser vad som dras härnäst och hur mycket du sparar på att säga upp det du inte använder. Gratis, utan konto, och allt stannar i din webbläsare.</p>
+  </header>
+
+  <main id="app">
+    <article class="receipt" aria-labelledby="rt">
+      <div class="rhead"><b id="rt">KVITT</b><span>Dina prenumerationer</span><span id="rdate"></span></div>
+
+      <ul id="list" class="lines"></ul>
+      <div id="empty" class="rempty">
+        <p>Inga rader ännu. Lägg till din första nedanför, eller se hur ett kvitt ser ut.</p>
+        <button class="btn" id="demo" type="button">Visa ett exempel</button>
+      </div>
+
+      <div id="catwrap" hidden>
+        <div class="bar" id="bar" role="img" aria-label="Fördelning av kostnad per kategori"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <dl class="totals" aria-live="polite">
+        <div><dt>Per månad</dt><dd id="sMonth">0 kr</dd></div>
+        <div><dt>Per dag</dt><dd id="sDay">0 kr</dd></div>
+        <div><dt>Dras inom 30 dagar</dt><dd id="sSoon">0 kr</dd></div>
+        <div class="grand"><dt>Per år</dt><dd id="sYear">0 kr</dd></div>
+        <div id="saveRow" class="cutrow" hidden><dt>Du sparar om du säger upp det markerade</dt><dd id="sSave"></dd></div>
+      </dl>
+      <p id="note" class="note" hidden></p>
+      <p id="demoNote" class="note" hidden>Det här är exempeldata. Lägger du till en egen rad försvinner den.</p>
+
+      <div class="ractions">
+        <span id="exp" class="ractions" style="margin:0" hidden>
+          <button class="btn" id="share" type="button">Dela mitt kvitt</button>
+          <button class="btn ghost" id="expCsv" type="button">CSV</button>
+          <button class="btn ghost" id="expIcs" type="button">Kalender</button>
+          <button class="btn ghost" id="bak" type="button">Säkerhetskopia</button>
+        </span>
+        <button class="btn ghost" id="restoreBtn" type="button">Återställ kopia</button>
+        <button class="btn ghost" id="clearDemo" type="button" hidden>Rensa exemplet</button>
+        <input id="file" type="file" accept="application/json,.json" hidden>
+      </div>
+    </article>
+
+    <section class="slip" aria-labelledby="h-add">
+      <h2 id="h-add">Lägg till en rad</h2>
+      <div class="chips" id="chips"></div>
+      <form id="f" class="form" autocomplete="off">
+        <label class="fld full"><span>Namn</span><input id="name" type="text" maxlength="40" placeholder="t.ex. Netflix" required></label>
+        <label class="fld"><span>Pris (kr)</span><input id="price" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="129" required></label>
+        <label class="fld"><span>Betalas</span><select id="interval"><option value="month">varje månad</option><option value="year">varje år</option></select></label>
+        <label class="fld"><span>Kategori</span><select id="cat"></select></label>
+        <label class="fld"><span>Ett datum då det dragits</span><input id="date" type="date" min="2000-01-01" max="2100-12-31" required></label>
+        <div class="full row">
+          <button class="btn" id="submit" type="submit">Lägg till</button>
+          <button class="btn ghost" id="cancelEdit" type="button" hidden>Avbryt</button>
+        </div>
+      </form>
+      <p class="hint">Kvitt räknar ut nästa dragning själv utifrån datumet. <span id="quota"></span></p>
+    </section>
+
+    <section id="pro" class="slip pro" hidden aria-labelledby="h-pro">
+      <h2 id="h-pro">Kvitt Pro</h2>
+      <p class="price" id="proPrice"></p>
+      <ul>
+        <li>Obegränsat antal prenumerationer</li>
+        <li>Export till CSV</li>
+        <li>Kalenderpåminnelser så du hinner säga upp i tid</li>
+      </ul>
+      <a id="buy" class="btn" target="_blank" rel="noopener noreferrer">Skaffa Kvitt Pro</a>
+      <div class="code">
+        <input id="code" type="text" placeholder="Har du en kod?" aria-label="Pro-kod" autocomplete="off">
+        <button class="btn ghost" id="unlock" type="button">Lås upp</button>
+      </div>
+    </section>
+
+    <section id="dealsBox" class="slip" hidden aria-labelledby="h-deals">
+      <h2 id="h-deals">Sänk dina fasta kostnader</h2>
+      <p class="hint">Länkarna nedan är annonser.</p>
+      <div id="deals" class="deals"></div>
+    </section>
+
+    <section class="slip" aria-labelledby="h-faq">
+      <h2 id="h-faq">Vanliga frågor</h2>
+      <details><summary>Kostar det något?</summary><p>Kvitt är gratis att använda.</p></details>
+      <details id="faqPro" hidden><summary>Vad ingår i Kvitt Pro?</summary><p>Gratisversionen rymmer ett begränsat antal prenumerationer. Med Pro får du obegränsat antal, export till CSV och kalenderpåminnelser.</p></details>
+      <details><summary>Var sparas mina uppgifter?</summary><p>Bara i din egen webbläsare på den här enheten. Inget skickas till någon server. Rensar du webbläsarens data försvinner listan, och den syns inte på andra enheter. Spara en säkerhetskopia då och då, den är gratis.</p></details>
+      <details><summary>Kopplas det till min bank?</summary><p>Nej. Du skriver in dina prenumerationer själv, så Kvitt ser aldrig dina pengar.</p></details>
+      <details><summary>Vilken valuta används?</summary><p>Alla belopp räknas i svenska kronor.</p></details>
+    </section>
+
+    <section class="slip" aria-labelledby="h-sup">
+      <h2 id="h-sup">Gillar du Kvitt?</h2>
+      <p class="hint">Tipsa någon som också har prenumerationer de glömt bort.</p>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="share2" type="button">Dela Kvitt</button>
+        <a class="btn ghost" id="donate" target="_blank" rel="noopener noreferrer" hidden>Bjud på en kaffe ☕</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="yr"></span> Kvitt<span id="contact"></span></footer>
+</div>
+
+<div id="msg" class="toast" role="status" aria-live="polite" hidden></div>
+<noscript><p style="text-align:center">Kvitt kräver JavaScript för att fungera.</p></noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== DINA INSTÄLLNINGAR – fyll i för att börja tjäna pengar =====
+     Tomma fält = funktionen göms, så inget ser trasigt ut. */
+  var CFG = {
+    paymentLink: '',   // Betallänk (Stripe Payment Link, Gumroad ...). Fylls den i aktiveras gratisgränsen + Pro.
+    proPrice: '49 kr, engångsbetalning',
+    proCode: '',       // Koden köparen får efter betalning (visa den på betalningens tacksida)
+    freeLimit: 8,      // Antal gratisplatser innan Pro krävs
+    donateLink: '',    // Länk för donationer (t.ex. Buy Me a Coffee)
+    contactEmail: '',  // Din e-post (visas i sidfoten)
+    deals: []          // Affiliate-tips, t.ex.:
+    // { title: 'Jämför elavtal', text: 'Se om du kan sänka elräkningen.', url: 'https://din-affiliatelänk', cta: 'Jämför' }
+  };
+  /* =============================================================== */
+
+  var KEY = 'kvitt.v2', OLD = 'kvitt.v1', PRO = 'kvitt.pro';
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var CATS = [
+    { id: 'streaming', n: 'Streaming', e: '🎬', c: '#6d4aff' },
+    { id: 'musik', n: 'Musik', e: '🎵', c: '#12a37f' },
+    { id: 'spel', n: 'Spel', e: '🎮', c: '#d7261e' },
+    { id: 'mjukvara', n: 'Mjukvara', e: '💻', c: '#2f6fed' },
+    { id: 'traning', n: 'Träning', e: '💪', c: '#e69a00' },
+    { id: 'nyheter', n: 'Nyheter', e: '📰', c: '#a855c7' },
+    { id: 'annat', n: 'Annat', e: '📦', c: '#7b8794' }
+  ];
+  var QUICK = [
+    ['Netflix', 'streaming'], ['Spotify', 'musik'], ['YouTube Premium', 'streaming'],
+    ['Disney+', 'streaming'], ['HBO Max', 'streaming'], ['Viaplay', 'streaming'],
+    ['Xbox Game Pass', 'spel'], ['PlayStation Plus', 'spel'], ['iCloud+', 'mjukvara'],
+    ['Microsoft 365', 'mjukvara'], ['ChatGPT', 'mjukvara'], ['Gym', 'traning']
+  ];
+  /* Exempeldata: namn, pris, intervall, kategori, dagar sedan senaste dragning, vill säga upp */
+  var DEMO = [
+    ['Netflix', 149, 'month', 'streaming', 25, 0], ['Spotify', 129, 'month', 'musik', 12, 0],
+    ['Gym', 399, 'month', 'traning', 3, 0], ['Xbox Game Pass', 129, 'month', 'spel', 18, 1],
+    ['Dagstidning', 299, 'month', 'nyheter', 8, 0], ['Microsoft 365', 995, 'year', 'mjukvara', 200, 0]
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function sget(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function sset(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
+  function limitsOn() { return !!safeUrl(CFG.paymentLink); }
+  function isPro() { return !limitsOn() || sget(PRO) === '1'; }
+  function catOf(id) {
+    for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i];
+    return CATS[CATS.length - 1];
+  }
+  function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function today() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function toStr(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function ymd(d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
+  function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addMonths(d, n) {
+    var r = new Date(d.getFullYear(), d.getMonth() + n, 1);
+    var last = new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate();
+    r.setDate(Math.min(d.getDate(), last));
+    return r;
+  }
+  function nextRenewal(s) {
+    var start = parse(s.date), t = today();
+    var step = s.interval === 'year' ? 12 : 1, k = 0, d = start;
+    while (d < t && k < 30000) { k++; d = addMonths(start, k * step); }
+    return d;
+  }
+  function daysUntil(d) { return Math.round((d - today()) / 86400000); }
+  function monthly(s) { return s.interval === 'year' ? s.price / 12 : s.price; }
+  function fmt(n, max) { return new Intl.NumberFormat('sv-SE', { maximumFractionDigits: max }).format(n) + ' kr'; }
+  function num(n) { return (Math.round(n * 100) / 100).toString().replace('.', ','); }
+  function when(n) { return n === 0 ? 'idag' : n === 1 ? 'imorgon' : 'om ' + n + ' dagar'; }
+
+  function norm(s) {
+    if (!s || typeof s.name !== 'string' || !s.name.trim()) return null;
+    var p = +s.price;
+    if (!isFinite(p) || p <= 0 || (s.interval !== 'month' && s.interval !== 'year')) return null;
+    if (typeof s.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s.date) || isNaN(parse(s.date).getTime())) return null;
+    return { id: (typeof s.id === 'string' && s.id) ? s.id : newId(), name: s.name.trim().slice(0, 40), price: p,
+      interval: s.interval, cat: catOf(s.cat).id, date: s.date, cancel: !!s.cancel, demo: !!s.demo };
+  }
+  function load() {
+    try {
+      var raw = sget(KEY) || sget(OLD);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.map(norm).filter(Boolean) : [];
+    } catch (e) { return []; }
+  }
+  function save() { sset(KEY, JSON.stringify(subs)); }
+  function real() { return subs.filter(function (s) { return !s.demo; }); }
+
+  var subs = load(), editId = null, toastTimer = null, shown = 0, anim = null, lastMonth = 0;
+
+  function showMsg(t) {
+    var m = $('msg');
+    m.textContent = t;
+    m.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { m.hidden = true; }, 4500);
+  }
+  function setYear(v) {
+    var e = $('sYear');
+    if (anim) cancelAnimationFrame(anim);
+    if (reduce || v === shown) { e.textContent = fmt(v, 0); shown = v; return; }
+    var from = shown, t0 = performance.now();
+    function step(t) {
+      var k = Math.min(1, (t - t0) / 600), eased = 1 - Math.pow(1 - k, 3);
+      e.textContent = fmt(from + (v - from) * eased, 0);
+      if (k < 1) { anim = requestAnimationFrame(step); } else { shown = v; e.textContent = fmt(v, 0); }
+    }
+    anim = requestAnimationFrame(step);
+  }
+
+  function line(it, m) {
+    var s = it.s, c = catOf(s.cat);
+    var li = el('li', 'line' + (s.cancel ? ' cut' : ''));
+
+    var r = el('div', 'lrow');
+    var nm = el('span', 'lname', c.e + ' ' + s.name);
+    if (it.days <= 7) nm.appendChild(el('span', 'badge', 'Dras ' + when(it.days)));
+    r.appendChild(nm);
+    r.appendChild(el('span', 'dots'));
+    r.appendChild(el('span', 'lprice', fmt(m, 0) + '/mån'));
+    li.appendChild(r);
+
+    li.appendChild(el('div', 'lsub', (s.interval === 'year' ? fmt(s.price, 2) + ' per år' : fmt(s.price, 2) + ' per månad') +
+      ' · ' + c.n + ' · nästa ' + it.next.toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' }) +
+      ' (' + when(it.days) + ')'));
+
+    var act = el('div', 'lact');
+    var lab = el('label', 'chk');
+    var cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = !!s.cancel;
+    cb.addEventListener('change', function () { s.cancel = cb.checked; save(); render(); });
+    lab.appendChild(cb);
+    lab.appendChild(document.createTextNode(' Säg upp?'));
+
+    var ed = el('button', 'sm', 'Ändra');
+    ed.type = 'button';
+    ed.setAttribute('aria-label', 'Ändra ' + s.name);
+    ed.addEventListener('click', function () { startEdit(s); });
+
+    var del = el('button', 'sm del', 'Ta bort');
+    del.type = 'button';
+    del.setAttribute('aria-label', 'Ta bort ' + s.name);
+    del.addEventListener('click', function () {
+      if (confirm('Ta bort "' + s.name + '"?')) {
+        subs = subs.filter(function (x) { return x.id !== s.id; });
+        if (editId === s.id) resetForm();
+        save();
+        render();
+      }
+    });
+    act.appendChild(lab);
+    act.appendChild(ed);
+    act.appendChild(del);
+    li.appendChild(act);
+    if (s.cancel) li.appendChild(el('span', 'stamp', 'KVITT'));
+    return li;
+  }
+
+  function render() {
+    var list = $('list');
+    list.textContent = '';
+    var items = subs.map(function (s) {
+      var n = nextRenewal(s);
+      return { s: s, next: n, days: daysUntil(n) };
+    }).sort(function (a, b) { return a.next - b.next; });
+
+    var month = 0, soon30 = 0, saving = 0, top = null, byCat = {};
+    items.forEach(function (it) {
+      var s = it.s, m = monthly(s);
+      month += m;
+      if (it.days <= 30) soon30 += s.price;
+      if (s.cancel) saving += m;
+      byCat[s.cat] = (byCat[s.cat] || 0) + m;
+      if (!top || m > monthly(top)) top = s;
+      list.appendChild(line(it, m));
+    });
+    lastMonth = month;
+
+    $('sMonth').textContent = fmt(month, 0);
+    $('sDay').textContent = fmt(month * 12 / 365, 1);
+    $('sSoon').textContent = fmt(soon30, 0);
+    setYear(month * 12);
+    $('saveRow').hidden = saving <= 0;
+    $('sSave').textContent = '−' + fmt(saving * 12, 0) + ' per år';
+
+    var note = $('note');
+    if (top && subs.length > 1) {
+      note.hidden = false;
+      note.textContent = 'Dyrast: ' + top.name + ', ' + fmt(monthly(top) * 12, 0) + ' om året. Behöver du verkligen den?';
+    } else { note.hidden = true; }
+
+    var hasDemo = subs.some(function (s) { return s.demo; });
+    $('demoNote').hidden = !hasDemo;
+    $('clearDemo').hidden = !hasDemo;
+    $('empty').hidden = subs.length > 0;
+    $('exp').hidden = real().length === 0;
+    $('expCsv').textContent = 'CSV' + (isPro() ? '' : ' 🔒');
+    $('expIcs').textContent = 'Kalender' + (isPro() ? '' : ' 🔒');
+
+    var bar = $('bar'), leg = $('legend');
+    bar.textContent = '';
+    leg.textContent = '';
+    CATS.forEach(function (c) {
+      var v = byCat[c.id] || 0;
+      if (v <= 0 || month <= 0) return;
+      var seg = el('span');
+      seg.style.width = (v / month * 100) + '%';
+      seg.style.background = c.c;
+      seg.title = c.n;
+      bar.appendChild(seg);
+      var lg = el('span');
+      var dot = el('span', 'dot');
+      dot.style.background = c.c;
+      lg.appendChild(dot);
+      lg.appendChild(document.createTextNode(c.n + ' ' + fmt(v, 0) + '/mån'));
+      leg.appendChild(lg);
+    });
+    $('catwrap').hidden = month <= 0;
+
+    var showPro = limitsOn() && !isPro();
+    $('pro').hidden = !showPro;
+    $('quota').textContent = showPro ? 'Gratis: ' + real().length + ' av ' + CFG.freeLimit + ' platser används.' : '';
+  }
+
+  function startEdit(s) {
+    editId = s.id;
+    $('name').value = s.name;
+    $('price').value = s.price;
+    $('interval').value = s.interval;
+    $('cat').value = s.cat;
+    $('date').value = s.date;
+    $('submit').textContent = 'Spara ändring';
+    $('cancelEdit').hidden = false;
+    $('f').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    $('name').focus();
+  }
+  function resetForm() {
+    $('f').reset();
+    $('date').value = toStr(today());
+    editId = null;
+    $('submit').textContent = 'Lägg till';
+    $('cancelEdit').hidden = true;
+  }
+  function revealPro() {
+    var p = $('pro');
+    if (!p.hidden) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  }
+  function needPro() {
+    if (isPro()) return false;
+    showMsg('Det här ingår i Kvitt Pro.');
+    revealPro();
+    return true;
+  }
+  function download(name, type, text) {
+    var b = new Blob([text], { type: type });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function cell(v) {
+    v = String(v);
+    if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;
+    return '"' + v.replace(/"/g, '""') + '"';
+  }
+  function csv() {
+    var r = [['Namn', 'Kategori', 'Pris', 'Betalas', 'Per månad', 'Per år', 'Nästa dragning', 'Vill säga upp']];
+    real().forEach(function (s) {
+      var m = monthly(s);
+      r.push([s.name, catOf(s.cat).n, num(s.price), s.interval === 'year' ? 'årsvis' : 'månadsvis',
+        num(m), num(m * 12), toStr(nextRenewal(s)), s.cancel ? 'ja' : 'nej']);
+    });
+    return '\uFEFF' + r.map(function (x) { return x.map(cell).join(';'); }).join('\r\n');
+  }
+  function esc(t) { return String(t).replace(/([\\,;])/g, '\\$1'); }
+  function ics() {
+    var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kvitt//SV', 'CALSCALE:GREGORIAN'];
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    var t = today();
+    real().forEach(function (s) {
+      var start = parse(s.date), step = s.interval === 'year' ? 12 : 1;
+      var cnt = s.interval === 'year' ? 3 : 12, k = 0;
+      while (addMonths(start, k * step) < t && k < 30000) k++;
+      for (var i = 0; i < cnt; i++) {
+        var d = addMonths(start, (k + i) * step);
+        var e = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+        L.push('BEGIN:VEVENT', 'UID:' + s.id + '-' + i + '@kvitt', 'DTSTAMP:' + stamp,
+          'DTSTART;VALUE=DATE:' + ymd(d), 'DTEND;VALUE=DATE:' + ymd(e),
+          'SUMMARY:' + esc('Kvitt: ' + s.name + ' dras (' + fmt(s.price, 2) + ')'), 'END:VEVENT');
+      }
+    });
+    L.push('END:VCALENDAR');
+    return L.join('\r\n');
+  }
+
+  function share() {
+    var url = location.href.split('#')[0];
+    var text = real().length
+      ? 'Mina prenumerationer kostar ' + fmt(lastMonth * 12, 0) + ' per år, alltså ' + fmt(lastMonth * 12 / 365, 1) + ' om dagen. Vad kostar dina?'
+      : 'Se vad dina prenumerationer egentligen kostar.';
+    if (navigator.share) {
+      navigator.share({ text: text, url: url }).catch(function () {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text + ' ' + url).then(function () { showMsg('Texten och länken är kopierade!'); }, function () { showMsg(url); });
+    } else { showMsg(url); }
+  }
+
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('name').value.trim();
+    var price = parseFloat(String($('price').value).replace(',', '.'));
+    var date = $('date').value;
+    if (!name || !isFinite(price) || price <= 0 || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+
+    if (editId) {
+      subs.forEach(function (s) {
+        if (s.id === editId) {
+          s.name = name; s.price = price; s.interval = $('interval').value;
+          s.cat = $('cat').value; s.date = date; s.demo = false;
+        }
+      });
+      showMsg('Ändringen är sparad.');
+    } else {
+      if (!isPro() && real().length >= CFG.freeLimit) {
+        showMsg('Gratisversionen rymmer ' + CFG.freeLimit + ' prenumerationer. Uppgradera till Pro för obegränsat.');
+        revealPro();
+        return;
+      }
+      subs = real();
+      subs.push({ id: newId(), name: name, price: price, interval: $('interval').value,
+        cat: $('cat').value, date: date, cancel: false, demo: false });
+    }
+    save();
+    resetForm();
+    render();
+  });
+  $('cancelEdit').addEventListener('click', resetForm);
+
+  $('demo').addEventListener('click', function () {
+    var t = today();
+    subs = DEMO.map(function (d) {
+      return { id: newId(), name: d[0], price: d[1], interval: d[2], cat: d[3],
+        date: toStr(new Date(t.getFullYear(), t.getMonth(), t.getDate() - d[4])), cancel: !!d[5], demo: true };
+    });
+    save();
+    render();
+  });
+  $('clearDemo').addEventListener('click', function () {
+    subs = real();
+    save();
+    resetForm();
+    render();
+  });
+
+  $('expCsv').addEventListener('click', function () {
+    if (needPro()) return;
+    download('kvitt-prenumerationer.csv', 'text/csv;charset=utf-8', csv());
+  });
+  $('expIcs').addEventListener('click', function () {
+    if (needPro()) return;
+    download('kvitt-paminnelser.ics', 'text/calendar;charset=utf-8', ics());
+  });
+  $('bak').addEventListener('click', function () {
+    if (!real().length) { showMsg('Det finns inget att spara än.'); return; }
+    download('kvitt-sakerhetskopia.json', 'application/json', JSON.stringify({ app: 'kvitt', v: 2, subs: real() }, null, 2));
+  });
+  $('restoreBtn').addEventListener('click', function () { $('file').click(); });
+  $('file').addEventListener('change', function () {
+    var inp = this, f = inp.files && inp.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var o = JSON.parse(rd.result);
+        var arr = Array.isArray(o) ? o : o.subs;
+        if (!Array.isArray(arr)) throw new Error('format');
+        var ok = arr.map(norm).filter(Boolean);
+        if (!ok.length) { showMsg('Filen innehåller inga prenumerationer.'); }
+        else if (!isPro() && ok.length > CFG.freeLimit) {
+          showMsg('Gratisversionen rymmer ' + CFG.freeLimit + ' prenumerationer.');
+          revealPro();
+        } else if (real().length && !confirm('Ersätta din nuvarande lista med säkerhetskopian?')) {
+          return;
+        } else {
+          subs = ok;
+          save();
+          resetForm();
+          render();
+          showMsg('Säkerhetskopian är återställd.');
+        }
+      } catch (err) {
+        showMsg('Filen kunde inte läsas. Välj en JSON-fil som Kvitt har sparat.');
+      }
+      inp.value = '';
+    };
+    rd.readAsText(f);
+  });
+
+  $('unlock').addEventListener('click', function () {
+    var v = $('code').value.trim().toLowerCase();
+    var code = String(CFG.proCode || '').trim().toLowerCase();
+    if (code && v === code) {
+      sset(PRO, '1');
+      $('code').value = '';
+      render();
+      showMsg('Pro är upplåst – tack för stödet! 🎉');
+    } else {
+      showMsg('Koden stämmer inte. Kontrollera och försök igen.');
+    }
+  });
+  $('share').addEventListener('click', share);
+  $('share2').addEventListener('click', share);
+
+  /* Uppstart */
+  CATS.forEach(function (c) {
+    var o = document.createElement('option');
+    o.value = c.id;
+    o.textContent = c.e + ' ' + c.n;
+    $('cat').appendChild(o);
+  });
+  QUICK.forEach(function (q) {
+    var b = el('button', 'chip', q[0]);
+    b.type = 'button';
+    b.addEventListener('click', function () {
+      $('name').value = q[0];
+      $('cat').value = q[1];
+      $('price').focus();
+    });
+    $('chips').appendChild(b);
+  });
+  if (limitsOn()) {
+    $('proPrice').textContent = CFG.proPrice;
+    $('buy').href = safeUrl(CFG.paymentLink);
+    $('faqPro').hidden = false;
+  }
+  var dealList = (CFG.deals || []).filter(function (d) { return d && d.title && safeUrl(d.url); });
+  dealList.forEach(function (d) {
+    var box = el('div', 'deal');
+    box.appendChild(el('span', 'ad', 'Annons'));
+    box.appendChild(el('h3', '', d.title));
+    if (d.text) box.appendChild(el('p', '', d.text));
+    var a = el('a', 'btn', d.cta || 'Se erbjudandet');
+    a.href = safeUrl(d.url);
+    a.target = '_blank';
+    a.rel = 'sponsored noopener noreferrer';
+    box.appendChild(a);
+    $('deals').appendChild(box);
+  });
+  $('dealsBox').hidden = dealList.length === 0;
+  if (safeUrl(CFG.donateLink)) {
+    $('donate').href = safeUrl(CFG.donateLink);
+    $('donate').hidden = false;
+  }
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CFG.contactEmail || '')) {
+    var mail = el('a', '', CFG.contactEmail);
+    mail.href = 'mailto:' + CFG.contactEmail;
+    $('contact').appendChild(document.createTextNode(' · Kontakt: '));
+    $('contact').appendChild(mail);
+  }
+
+  $('rdate').textContent = new Date().toLocaleDateString('sv-SE');
+  $('date').value = toStr(today());
+  $('yr').textContent = String(new Date().getFullYear());
+  render();
+})();
+</script>
+</body>
+</html>
